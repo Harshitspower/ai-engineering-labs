@@ -2,6 +2,7 @@
 import json
 import re
 from urllib.request import Request, urlopen
+from urllib.error import URLError
 
 OWNER_ID = 145926267
 OPS = {"sum": sum, "min": min, "max": max, "count": len}
@@ -48,8 +49,12 @@ def spec_from_issue(issue):
 def next_brief(excluded):
     for page in range(1, 6):
         request = Request(f"{URL}&page={page}", headers={"Accept": "application/vnd.github+json", "User-Agent": "portfolio-labs"})
-        with urlopen(request, timeout=12) as response:
-            issues = json.load(response)
+        try:
+            with urlopen(request, timeout=12) as response:
+                issues = json.load(response)
+        except (URLError, TimeoutError) as error:
+            print(f"Optional owner briefs unavailable: {error}")
+            return None
         for issue in issues:
             try:
                 spec = spec_from_issue(issue)

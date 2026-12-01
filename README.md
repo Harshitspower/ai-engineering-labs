@@ -12,11 +12,13 @@ Small command-line tools for people who evaluate AI systems. Each project includ
 | Latency budget | What do median and tail latency look like, and how many requests miss the budget? |
 | Field agreement | Which extracted fields match the reference, and which are missing, unexpected, or wrong? |
 
-The publisher releases one reviewed project brief per India calendar day while briefs are available. The published index links to runnable tools. For example, citation coverage checks source identifiers. Verifying that the cited text supports the claim requires a separate assessment.
+The publisher releases up to one tested project per India calendar day. After the three starter projects, it discovers candidates from public engineering interfaces. Each discovered project links to the upstream revision and includes a failing example, a corrected case, and runnable tests.
 
 ## How maintenance works
 
-After the catalog is published, the runner also reads open metric briefs from the repository owner. Give it a field and three worked input/output examples. If exactly one supported metric fits, it builds a runnable project and tests the examples. [Open a metric brief](https://github.com/Harshitspower/ai-engineering-labs/issues/new?template=lab-brief.md).
+Every eligible day the runner reads Hugging Face's inference task index and the official GitHub Actions repositories. It favors the project family with fewer published tools. For inference responses it finds nested fields that an importer can miss, builds a checker, and verifies the examples against the upstream JSON Schema. For workflow steps it builds a checker from the action's declared input names and tests omissions and spelling mistakes. These checks run locally on synthetic inputs.
+
+The publisher skips equivalent interfaces, unsupported contracts, and days without a useful new candidate. It can also honor an optional owner-submitted metric brief. In GitHub Actions, **Run workflow → Test live discovery in a temporary directory** exercises both public sources without consuming a release slot.
 
 GitHub Actions runs the examples and tests on a hosted Linux runner. Four companion repositories also opt in to the reusable workflow. Each has its own code-change queue. The maintainer applies one pending change per run, performs scoped source cleanup, and builds documentation from actual CLI output. It checks success and failure exit codes before publishing a change.
 

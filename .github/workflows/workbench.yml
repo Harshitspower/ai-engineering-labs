@@ -10,7 +10,7 @@ jobs:
   build:
     if: github.repository_owner == 'Harshitspower' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     permissions:
       contents: read
     outputs:
@@ -35,6 +35,9 @@ jobs:
       - if: github.event.repository.name == 'companyai-document-intelligence'
         run: |
           python -m pip install --only-binary=:all: -r target/requirements.txt
+      - if: github.event.repository.name == 'ai-engineering-labs'
+        run: |
+          python -m pip install --only-binary=:all: -r tooling/maintainer/requirements.txt
       - if: github.event.repository.name != 'ai-engineering-labs' && github.event.repository.name != 'streamed-review-client'
         run: |
           python -m pip install --only-binary=:all: ruff==0.11.13
@@ -42,6 +45,7 @@ jobs:
         name: Run tests and build patch
         env:
           REPO: ${{ github.event.repository.name }}
+          DISCOVERY_READ_TOKEN: ${{ github.token }}
         run: |
           python tooling/maintainer/work.py --root target --repo "$REPO" --out "$RUNNER_TEMP/proposal.patch" --discover
           if test -s "$RUNNER_TEMP/proposal.patch"; then
@@ -96,7 +100,7 @@ jobs:
           for name in git('diff', '--cached', '--name-only', '-z').decode().split('\0')[:-1]:
               if repo == 'ai-engineering-labs':
                   ok = (name in {'.portfolio/state.json', 'projects/README.md'} or
-                        re.fullmatch(r'projects/[a-z0-9]+(?:-[a-z0-9]+)*/(?:app\.py|test_app\.py|README\.md|example\.json|vectors\.json)', name))
+                        re.fullmatch(r'projects/[a-z0-9]+(?:-[a-z0-9]+)*/(?:app\.py|test_app\.py|README\.md|example\.json|vectors\.json|source\.json)', name))
               else:
                   ok = name in {'.portfolio/state.json', 'README.md', 'docs/example-output.md', specific[repo]}
               if not ok or not git('ls-files', '--stage', '--', name).startswith(b'100644 '):

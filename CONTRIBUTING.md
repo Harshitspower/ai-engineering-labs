@@ -2,6 +2,10 @@
 
 ## Add a project
 
+Automatic discovery runs after the catalog is complete. The runner reads public metadata in `maintainer/public_sources.py`, builds project specifications in `maintainer/discovery.py`, and compares each candidate's interface fingerprint with published projects. Discovered tools store their frozen interface and upstream link in `projects/<slug>/source.json`. Reverification uses those files even if an upstream source changes.
+
+To reproduce the discovery preview in a checkout, install `maintainer/requirements.txt` and run `python maintainer/preview.py`. The preview builds tools in a temporary directory. To add a hand-designed catalog project, follow the steps below.
+
 1. Add a pure Python evaluator to `catalog/methods`. Its public entry point is `evaluate(case)`. Use synthetic examples and the Python standard library.
 2. Append a unique slug and method to `catalog/projects.json`. Include the practical question, a limitation, expected JSON for at least two cases, and invalid inputs.
 3. Review the implementation and expected answers together. Once merged, the hosted publisher picks the first unpublished brief on the next eligible run. A second run on the same India calendar date rechecks the released projects.
