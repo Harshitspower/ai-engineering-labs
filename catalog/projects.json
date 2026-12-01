@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "citation-coverage",
+    "title": "Citation Coverage",
+    "method": "citation_coverage",
+    "purpose": "Audit whether the citations attached to each claim resolve to known evidence IDs.",
+    "limits": "A resolved ID proves that the source exists in the supplied registry. A reviewer must still judge whether its content supports the claim.",
+    "cases": [
+      {
+        "input": {
+          "sources": [
+            "B2",
+            "B3"
+          ],
+          "claims": [
+            {
+              "id": "profit",
+              "citations": [
+                "B2"
+              ]
+            },
+            {
+              "id": "tax",
+              "citations": [
+                "X"
+              ]
+            },
+            {
+              "id": "date",
+              "citations": []
+            }
+          ]
+        },
+        "output": {
+          "claims": [
+            {
+              "claim": "profit",
+              "status": "linked",
+              "unknown": []
+            },
+            {
+              "claim": "tax",
+              "status": "unknown_source",
+              "unknown": [
+                "X"
+              ]
+            },
+            {
+              "claim": "date",
+              "status": "unreferenced",
+              "unknown": []
+            }
+          ],
+          "linked": 1,
+          "total": 3
+        }
+      },
+      {
+        "input": {
+          "sources": [],
+          "claims": []
+        },
+        "output": {
+          "claims": [],
+          "linked": 0,
+          "total": 0
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "sources": [
+          "a",
+          "a"
+        ],
+        "claims": []
+      }
+    ]
+  },
+  {
+    "slug": "latency-budget",
+    "title": "Latency Budget",
+    "method": "latency_budget",
+    "purpose": "Find the median, p95 and number of requests over an explicit response-time budget.",
+    "limits": "The input represents completed requests from one comparable workload. Include disconnects separately when measuring reliability.",
+    "cases": [
+      {
+        "input": {
+          "budget_ms": 1000,
+          "durations_ms": [
+            100,
+            600,
+            1000,
+            5000,
+            800
+          ]
+        },
+        "output": {
+          "samples": 5,
+          "budget_ms": 1000,
+          "p50_ms": 800,
+          "p95_ms": 5000,
+          "above_budget": 1
+        }
+      },
+      {
+        "input": {
+          "budget_ms": 2,
+          "durations_ms": [
+            2
+          ]
+        },
+        "output": {
+          "samples": 1,
+          "budget_ms": 2,
+          "p50_ms": 2,
+          "p95_ms": 2,
+          "above_budget": 0
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "budget_ms": 10,
+        "durations_ms": []
+      },
+      {
+        "budget_ms": -1,
+        "durations_ms": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "field-agreement",
+    "title": "Field Agreement",
+    "method": "field_agreement",
+    "purpose": "Score structured extraction against a labeled document and separate omissions, wrong values and unexpected fields.",
+    "limits": "Inputs must already use matching periods, units and field identifiers. Exact string equality deliberately preserves leading zeros.",
+    "cases": [
+      {
+        "input": {
+          "gold": {
+            "profit": "125",
+            "tax": "12",
+            "cin": "001"
+          },
+          "predicted": {
+            "profit": "125",
+            "cin": "1",
+            "other": "15"
+          }
+        },
+        "output": {
+          "matched": [
+            "profit"
+          ],
+          "wrong": [
+            "cin"
+          ],
+          "missing": [
+            "tax"
+          ],
+          "extra": [
+            "other"
+          ]
+        }
+      },
+      {
+        "input": {
+          "gold": {},
+          "predicted": {}
+        },
+        "output": {
+          "matched": [],
+          "wrong": [],
+          "missing": [],
+          "extra": []
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "gold": {
+          "profit": 125
+        },
+        "predicted": {}
+      }
+    ]
+  }
+]

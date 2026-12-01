@@ -1,0 +1,16 @@
+{
+  "file": "evaluate.py",
+  "args": "--fail-on-regression",
+  "desc": "Exit with status 1 when any query loses nDCG.",
+  "id": "regression-exit",
+  "edits": [
+    [
+      "    args = parser.parse_args()",
+      "    parser.add_argument(\"--fail-on-regression\", action=\"store_true\", help=\"Exit 1 if any query loses nDCG\")\n    args = parser.parse_args()"
+    ],
+    [
+      "        print(json.dumps(compare(json.loads(args.case.read_text(encoding=\"utf-8\")), args.k), indent=2))",
+      "        report = compare(json.loads(args.case.read_text(encoding=\"utf-8\")), args.k)\n        print(json.dumps(report, indent=2))\n        if args.fail_on_regression and report[\"regressions\"]:\n            raise SystemExit(1)"
+    ]
+  ]
+}

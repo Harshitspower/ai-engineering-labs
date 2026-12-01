@@ -1,0 +1,112 @@
+name: Build and publish a tested change
+on:
+  workflow_call:
+    inputs:
+      tools_ref:
+        required: true
+        type: string
+
+jobs:
+  build:
+    if: github.repository_owner == 'Harshitspower' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.plan.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: target
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Harshitspower/ai-engineering-labs
+          ref: ${{ inputs.tools_ref }}
+          path: tooling
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - if: github.event.repository.name == 'companyai-document-intelligence'
+        run: python -m pip install --only-binary=:all: -r target/requirements.txt
+      - if: github.event.repository.name != 'ai-engineering-labs' && github.event.repository.name != 'streamed-review-client'
+        run: python -m pip install --only-binary=:all: ruff==0.11.13
+      - id: plan
+        name: Run tests and build patch
+        env:
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          python tooling/maintainer/work.py --root target --repo "$REPO" --out "$RUNNER_TEMP/proposal.patch"
+          if test -s "$RUNNER_TEMP/proposal.patch"; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git -C target diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Verified current code and examples. No change needed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.plan.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tested-proposal
+          path: ${{ runner.temp }}/proposal.patch
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tested-proposal
+          path: ${{ runner.temp }}/delivery
+      - name: Publish checked paths against the tested revision
+        env:
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          patch="$RUNNER_TEMP/delivery/proposal.patch"
+          test "$(wc -c < "$patch")" -lt 524288
+          git apply --index --whitespace=error "$patch"
+          python3 - <<'PY'
+          import os, re, subprocess
+          specific = {
+              'companyai-document-intelligence': 'companyai_demo/__main__.py',
+              'llm-usage-audit': 'audit.py', 'retrieval-eval-lab': 'evaluate.py',
+              'streamed-review-client': 'replay.mjs',
+          }
+          repo = os.environ['REPO']
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          if git('diff', '--cached', '--name-only', '--diff-filter=D'):
+              raise SystemExit('Deletion refused')
+          for name in git('diff', '--cached', '--name-only', '-z').decode().split('\0')[:-1]:
+              if repo == 'ai-engineering-labs':
+                  ok = (name in {'.portfolio/state.json', 'projects/README.md'} or
+                        re.fullmatch(r'projects/[a-z0-9]+(?:-[a-z0-9]+)*/(?:app\.py|test_app\.py|README\.md|example\.json|vectors\.json)', name))
+              else:
+                  ok = name in {'.portfolio/state.json', 'README.md', 'docs/example-output.md', specific[repo]}
+              if not ok or not git('ls-files', '--stage', '--', name).startswith(b'100644 '):
+                  raise SystemExit('Unexpected path or file mode')
+          PY
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [[ "$REPO" == ai-engineering-labs ]]; then
+            message="Publish verified engineering lab changes"
+          else
+            message="Maintain CLI behavior and refresh its verified example"
+          fi
+          git commit -m "$message"
+          git push origin HEAD:refs/heads/main

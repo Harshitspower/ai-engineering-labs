@@ -1,0 +1,20 @@
+{
+  "file": "replay.mjs",
+  "args": "--summary",
+  "desc": "Print one terminal summary with event counts and preserve the failure exit status for interrupted reviews.",
+  "id": "replay-summary",
+  "edits": [
+    [
+      "  const file = process.argv[2] ?? new URL('./review.sse', import.meta.url);",
+      "  const args = process.argv.slice(2);\n  const summary = args.includes('--summary');\n  const files = args.filter(arg => arg !== '--summary');\n  if (files.length > 1) throw new Error('Usage: node replay.mjs [--summary] [file]');\n  const file = files[0] ?? new URL('./review.sse', import.meta.url);\n  const counts = { progress: 0, text: 0, complete: 0, error: 0 };"
+    ],
+    [
+      "    console.log(JSON.stringify(event));",
+      "    counts[event.type]++;\n    if (!summary) console.log(JSON.stringify(event));"
+    ],
+    [
+      "  }\n} catch",
+      "  }\n  if (summary) console.log(JSON.stringify(counts));\n} catch"
+    ]
+  ]
+}

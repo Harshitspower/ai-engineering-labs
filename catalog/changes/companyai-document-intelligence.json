@@ -1,0 +1,16 @@
+{
+  "file": "companyai_demo/__main__.py",
+  "args": "--fail-on-discrepancy",
+  "desc": "Exit with status 1 on conflicting document amounts, after writing the complete report.",
+  "id": "discrepancy-exit",
+  "edits": [
+    [
+      "    paths = {name: path for name, path in vars(parser.parse_args()).items() if path is not None}",
+      "    parser.add_argument(\"--fail-on-discrepancy\", action=\"store_true\", help=\"Exit 1 when amounts disagree\")\n    args = parser.parse_args()\n    paths = {name: getattr(args, name) for name in (\"financials\", \"board\", \"auditor\") if getattr(args, name)}"
+    ],
+    [
+      "    print(json.dumps(result, indent=2, ensure_ascii=False))",
+      "    print(json.dumps(result, indent=2, ensure_ascii=False))\n    if args.fail_on_discrepancy and any(f[\"status\"] == \"discrepancy\" for f in result[\"findings\"]):\n        raise SystemExit(1)"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+name: Maintain code and publish examples
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+concurrency:
+  group: maintain-default-branch
+  cancel-in-progress: false
+jobs:
+  maintain:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/workbench.yml
+    with:
+      tools_ref: ${{ github.sha }}

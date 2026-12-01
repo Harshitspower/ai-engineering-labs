@@ -1,0 +1,16 @@
+{
+  "file": "audit.py",
+  "args": "--fail-on-multiple-responses",
+  "desc": "Exit with status 1 when a logical operation contains more than one distinct provider response.",
+  "id": "multi-response-exit",
+  "edits": [
+    [
+      "    args = parser.parse_args()",
+      "    parser.add_argument(\"--fail-on-multiple-responses\", action=\"store_true\", help=\"Exit 1 for operations with several distinct responses\")\n    args = parser.parse_args()"
+    ],
+    [
+      "        print(json.dumps(report, indent=2))",
+      "        print(json.dumps(report, indent=2))\n        if args.fail_on_multiple_responses and report[\"multi_response_operations\"]:\n            raise SystemExit(1)"
+    ]
+  ]
+}
