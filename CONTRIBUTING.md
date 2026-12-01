@@ -2,7 +2,7 @@
 
 ## Add a project
 
-Automatic discovery runs after the catalog is complete. The runner reads public metadata in `maintainer/public_sources.py`, builds project specifications in `maintainer/discovery.py`, and compares each candidate's interface fingerprint with published projects. Discovered tools store their frozen interface and upstream link in `projects/<slug>/source.json`. Reverification uses those files even if an upstream source changes.
+Automatic client discovery runs after the catalog is complete. The planner in `maintainer/client_projects.py` selects documented workflow requests, table transformations inferred by `community_plans.py`, and regression models fitted by `engineering_data.py`. Each published project stores its sources and frozen plan or model in `projects/<slug>/source.json`. Reverification uses the published records and tests actual file exports. The original interface checker preview is available with `python maintainer/preview.py --interfaces`.
 
 To reproduce the discovery preview in a checkout, install `maintainer/requirements.txt` and run `python maintainer/preview.py`. The preview builds tools in a temporary directory. To add a hand-designed catalog project, follow the steps below.
 

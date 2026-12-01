@@ -8,7 +8,7 @@ import sys
 
 from contracts import example
 from briefs import next_brief
-from discovery import discover
+from client_projects import find_client_project
 from labs import generate, write_json
 
 CATALOG = Path(__file__).resolve().parents[1] / "catalog"
@@ -81,7 +81,7 @@ def main():
     if args.repo == "ai-engineering-labs":
         day = datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
         subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", str(CATALOG.parent / "maintainer")], check=True)
-        generate(root, state, day, next_brief if args.discover else None, discover if args.discover else None)
+        generate(root, state, day, next_brief if args.discover else None, find_client_project if args.discover else None)
         outputs = ["projects"]
     else:
         outputs = maintain(root, args.repo, state)

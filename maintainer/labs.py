@@ -4,6 +4,7 @@ from pprint import pformat
 import re
 import subprocess
 import sys
+from client_delivery import client_readme, verify_exports
 
 
 def write_json(path, value):
@@ -50,11 +51,13 @@ def generate(root, state, today, discover=None, autonomous=None):
             src = (catalog / "methods" / (spec["method"] + ".py")).read_text(encoding="utf-8")
             if "fingerprint" in spec:
                 write_json(folder / "source.json", {k: v for k, v in spec.items() if k not in ("cases", "invalid")})
-                src += "\n\nCONTRACT = " + pformat(spec["contract"], width=100) + "\n"
+                if spec["contract"]:
+                    src += "\n\nCONTRACT = " + pformat(spec["contract"], width=100) + "\n"
             if spec["method"] == "metric":
                 ops = {"sum": "sum", "count": "len", "min": "min", "max": "max"}
                 src = f"FIELD = {spec['field']!r}\nAGGREGATE = {ops[spec['operation']]}\n\n\n" + src
-            src += "\n\n" + (catalog / "cli.txt").read_text(encoding="utf-8").lstrip()
+            cli = "client_cli.txt" if spec.get("kind") == "client" else "cli.txt"
+            src += "\n\n" + (catalog / cli).read_text(encoding="utf-8").lstrip()
             (folder / "app.py").write_text(src, encoding="utf-8")
             (folder / "test_app.py").write_text((catalog / "test_template.txt").read_text(encoding="utf-8"), encoding="utf-8")
             write_json(folder / "example.json", spec["cases"][0]["input"])
@@ -69,7 +72,10 @@ def generate(root, state, today, discover=None, autonomous=None):
         readme = (f"# {spec['title']}\n\n{spec['purpose']}\n\n## Run\n\n"
                   "```sh\npython app.py example.json\npython -m unittest -v\n```\n\n"
                   f"## Worked example\n\n```json\n{output.strip()}\n```\n\n{spec['limits']}\n")
-        if "fingerprint" in spec:
+        if spec.get("kind") == "client":
+            verify_exports(folder, spec)
+            readme = client_readme(spec, output)
+        elif "fingerprint" in spec:
             readme += (f"\nThe bundled example deliberately contains an integration mistake. "
                        "The test vectors include a corrected input and its expected output. "
                        f"[Inspect the upstream interface used to generate this tool]({spec['source']}).\n")
