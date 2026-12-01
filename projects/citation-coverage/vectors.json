@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "input": {
+        "sources": [
+          "B2",
+          "B3"
+        ],
+        "claims": [
+          {
+            "id": "profit",
+            "citations": [
+              "B2"
+            ]
+          },
+          {
+            "id": "tax",
+            "citations": [
+              "X"
+            ]
+          },
+          {
+            "id": "date",
+            "citations": []
+          }
+        ]
+      },
+      "output": {
+        "claims": [
+          {
+            "claim": "profit",
+            "status": "linked",
+            "unknown": []
+          },
+          {
+            "claim": "tax",
+            "status": "unknown_source",
+            "unknown": [
+              "X"
+            ]
+          },
+          {
+            "claim": "date",
+            "status": "unreferenced",
+            "unknown": []
+          }
+        ],
+        "linked": 1,
+        "total": 3
+      }
+    },
+    {
+      "input": {
+        "sources": [],
+        "claims": []
+      },
+      "output": {
+        "claims": [],
+        "linked": 0,
+        "total": 0
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "sources": [
+        "a",
+        "a"
+      ],
+      "claims": []
+    }
+  ]
+}

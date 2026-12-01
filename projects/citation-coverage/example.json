@@ -1,0 +1,24 @@
+{
+  "sources": [
+    "B2",
+    "B3"
+  ],
+  "claims": [
+    {
+      "id": "profit",
+      "citations": [
+        "B2"
+      ]
+    },
+    {
+      "id": "tax",
+      "citations": [
+        "X"
+      ]
+    },
+    {
+      "id": "date",
+      "citations": []
+    }
+  ]
+}
