@@ -9,11 +9,18 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def generate(root, state, today):
+def generate(root, state, today, discover=None):
     catalog = root / "catalog"
     specs = json.loads((catalog / "projects.json").read_text(encoding="utf-8"))
     projects = root / "projects"
     projects.mkdir(exist_ok=True)
+    specs.extend(state.get("briefs", []))
+    if (discover and state.get("released_on", "") < today and
+            all((projects / spec["slug"]).is_dir() for spec in specs)):
+        brief = discover({spec["slug"] for spec in specs})
+        if brief:
+            state.setdefault("briefs", []).append(brief)
+            specs.append(brief)
     seen = set()
     links = []
     for spec in specs:
@@ -27,6 +34,9 @@ def generate(root, state, today):
                 raise ValueError("invalid method")
             folder.mkdir()
             src = (catalog / "methods" / (spec["method"] + ".py")).read_text(encoding="utf-8")
+            if spec["method"] == "metric":
+                ops = {"sum": "sum", "count": "len", "min": "min", "max": "max"}
+                src = f"FIELD = {spec['field']!r}\nAGGREGATE = {ops[spec['operation']]}\n\n\n" + src
             src += "\n\n" + (catalog / "cli.txt").read_text(encoding="utf-8").lstrip()
             (folder / "app.py").write_text(src, encoding="utf-8")
             (folder / "test_app.py").write_text((catalog / "test_template.txt").read_text(encoding="utf-8"), encoding="utf-8")

@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from contracts import example
+from briefs import next_brief
 from labs import generate, write_json
 
 CATALOG = Path(__file__).resolve().parents[1] / "catalog"
@@ -69,6 +70,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--repo", choices=[*SOURCES, "ai-engineering-labs"], required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--discover", action="store_true", help="Read public owner-authored metric briefs")
     args = parser.parse_args()
     root = args.root.resolve()
     if git(root, "status", "--porcelain").strip():
@@ -77,7 +79,8 @@ def main():
     state = json.loads(statefile.read_text(encoding="utf-8")) if statefile.exists() else {}
     if args.repo == "ai-engineering-labs":
         day = datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
-        generate(root, state, day)
+        subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", str(CATALOG.parent / "maintainer")], check=True)
+        generate(root, state, day, next_brief if args.discover else None)
         outputs = ["projects"]
     else:
         outputs = maintain(root, args.repo, state)

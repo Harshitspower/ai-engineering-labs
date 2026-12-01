@@ -2,7 +2,7 @@
 
 Small command-line tools for people who evaluate AI systems. Each project includes a worked example, expected results, failure cases, and a test suite that runs locally without an API key.
 
-[Browse published projects](projects/) · [See the latest publisher run](../../actions/workflows/grow.yml) · [Visit Harshit's engineering portfolio](https://github.com/Harshitspower)
+[Browse published projects](projects/) · [See the latest publisher run](https://github.com/Harshitspower/ai-engineering-labs/actions/workflows/grow.yml) · [Visit Harshit's engineering portfolio](https://github.com/Harshitspower)
 
 ## What the tools measure
 
@@ -15,6 +15,8 @@ Small command-line tools for people who evaluate AI systems. Each project includ
 The publisher releases one reviewed project brief per India calendar day while briefs are available. The published index links to runnable tools. For example, citation coverage checks source identifiers. Verifying that the cited text supports the claim requires a separate assessment.
 
 ## How maintenance works
+
+After the catalog is published, the runner also reads open metric briefs from the repository owner. Give it a field and three worked input/output examples. If exactly one supported metric fits, it builds a runnable project and tests the examples. [Open a metric brief](https://github.com/Harshitspower/ai-engineering-labs/issues/new?template=lab-brief.md).
 
 GitHub Actions runs the examples and tests on a hosted Linux runner. Four companion repositories also opt in to the reusable workflow. Each has its own code-change queue. The maintainer applies one pending change per run, performs scoped source cleanup, and builds documentation from actual CLI output. It checks success and failure exit codes before publishing a change.
 

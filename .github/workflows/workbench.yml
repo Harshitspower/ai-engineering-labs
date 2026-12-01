@@ -43,7 +43,7 @@ jobs:
         env:
           REPO: ${{ github.event.repository.name }}
         run: |
-          python tooling/maintainer/work.py --root target --repo "$REPO" --out "$RUNNER_TEMP/proposal.patch"
+          python tooling/maintainer/work.py --root target --repo "$REPO" --out "$RUNNER_TEMP/proposal.patch" --discover
           if test -s "$RUNNER_TEMP/proposal.patch"; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             git -C target diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
