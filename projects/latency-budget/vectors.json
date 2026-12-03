@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "input": {
+        "budget_ms": 1000,
+        "durations_ms": [
+          100,
+          600,
+          1000,
+          5000,
+          800
+        ]
+      },
+      "output": {
+        "samples": 5,
+        "budget_ms": 1000,
+        "p50_ms": 800,
+        "p95_ms": 5000,
+        "above_budget": 1
+      }
+    },
+    {
+      "input": {
+        "budget_ms": 2,
+        "durations_ms": [
+          2
+        ]
+      },
+      "output": {
+        "samples": 1,
+        "budget_ms": 2,
+        "p50_ms": 2,
+        "p95_ms": 2,
+        "above_budget": 0
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "budget_ms": 10,
+      "durations_ms": []
+    },
+    {
+      "budget_ms": -1,
+      "durations_ms": [
+        1
+      ]
+    }
+  ]
+}
