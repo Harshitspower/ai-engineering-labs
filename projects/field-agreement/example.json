@@ -1,0 +1,12 @@
+{
+  "gold": {
+    "profit": "125",
+    "tax": "12",
+    "cin": "001"
+  },
+  "predicted": {
+    "profit": "125",
+    "cin": "1",
+    "other": "15"
+  }
+}
