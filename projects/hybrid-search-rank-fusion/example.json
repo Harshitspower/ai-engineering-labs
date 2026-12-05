@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "query": "delivery",
+      "source": "lexical",
+      "document": "A",
+      "rank": 1
+    },
+    {
+      "query": "delivery",
+      "source": "lexical",
+      "document": "B",
+      "rank": 2
+    },
+    {
+      "query": "delivery",
+      "source": "vector",
+      "document": "B",
+      "rank": 1
+    }
+  ],
+  "k": 1
+}

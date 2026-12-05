@@ -1,0 +1,184 @@
+{
+  "cases": [
+    {
+      "input": {
+        "rows": [
+          {
+            "query": "delivery",
+            "source": "lexical",
+            "document": "A",
+            "rank": 1
+          },
+          {
+            "query": "delivery",
+            "source": "lexical",
+            "document": "B",
+            "rank": 2
+          },
+          {
+            "query": "delivery",
+            "source": "vector",
+            "document": "B",
+            "rank": 1
+          }
+        ],
+        "k": 1
+      },
+      "output": [
+        {
+          "query": "delivery",
+          "namespace": "",
+          "rank": 1,
+          "document": "B",
+          "score": 0.833333333333
+        },
+        {
+          "query": "delivery",
+          "namespace": "",
+          "rank": 2,
+          "document": "A",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": [
+          {
+            "query": "delivery",
+            "source": "lexical",
+            "document": "A",
+            "rank": 1
+          },
+          {
+            "query": "delivery",
+            "source": "lexical",
+            "document": "A",
+            "rank": 1
+          }
+        ],
+        "k": 0
+      },
+      "output": [
+        {
+          "query": "delivery",
+          "namespace": "",
+          "rank": 1,
+          "document": "A",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": [
+          {
+            "query": "delivery",
+            "source": "lexical",
+            "document": "B",
+            "rank": 1
+          },
+          {
+            "query": "delivery",
+            "source": "lexical",
+            "document": "A",
+            "rank": 1
+          }
+        ],
+        "k": 0
+      },
+      "output": [
+        {
+          "query": "delivery",
+          "namespace": "",
+          "rank": 1,
+          "document": "A",
+          "score": 1.0
+        },
+        {
+          "query": "delivery",
+          "namespace": "",
+          "rank": 2,
+          "document": "B",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": [
+          {
+            "query": "delivery",
+            "source": "lexical",
+            "document": "A",
+            "rank": 1
+          },
+          {
+            "query": "delivery",
+            "source": "vector",
+            "document": "B",
+            "rank": 1
+          }
+        ],
+        "weights": {
+          "vector": 2
+        },
+        "k": 1
+      },
+      "output": [
+        {
+          "query": "delivery",
+          "namespace": "",
+          "rank": 1,
+          "document": "B",
+          "score": 1.0
+        },
+        {
+          "query": "delivery",
+          "namespace": "",
+          "rank": 2,
+          "document": "A",
+          "score": 0.5
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "rows": [
+        {
+          "query": "delivery",
+          "source": "lexical",
+          "document": "A",
+          "rank": 0
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "query": "delivery",
+          "source": "lexical",
+          "document": "A",
+          "rank": 1
+        }
+      ],
+      "weights": {
+        "lexical": -1
+      }
+    },
+    {
+      "rows": [
+        {
+          "query": "delivery",
+          "source": "lexical",
+          "document": "A",
+          "rank": 1
+        }
+      ],
+      "weights": {
+        "other": 1
+      }
+    }
+  ]
+}

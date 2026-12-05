@@ -1,0 +1,18 @@
+{
+  "slug": "hybrid-search-rank-fusion",
+  "family": "retrieval",
+  "kind": "client",
+  "method": "rank_fusion",
+  "title": "Hybrid Search Rank Fusion",
+  "purpose": "Merge ranked results from several retrievers into one deterministic result list for each query.",
+  "usage": "Provide query, source, document and rank (starting at 1). An optional namespace distinguishes documents with identical IDs. Use a JSON options file to set k (default 60) and positive weights by source. Each source contributes weight / (k + rank).",
+  "limits": "Duplicate hits from one source count once at their best rank. Ties are resolved by namespace and document ID.",
+  "source": "https://github.com/qdrant/qdrant/issues/6963",
+  "evidence": [
+    "https://github.com/qdrant/qdrant/issues/6963",
+    "https://github.com/deepset-ai/haystack/issues/5551",
+    "https://github.com/deepset-ai/haystack/issues/6617"
+  ],
+  "fingerprint": "workflow-rank_fusion",
+  "contract": {}
+}
