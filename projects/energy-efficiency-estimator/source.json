@@ -1,0 +1,238 @@
+{
+  "slug": "energy-efficiency-estimator",
+  "method": "batch_predict",
+  "kind": "client",
+  "family": "prediction",
+  "title": "Energy Efficiency Batch Estimator",
+  "source_id": "uci-242",
+  "source": "https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+  "fingerprint": "uci-242-regression",
+  "purpose": "Estimate Heating Load for a batch of observations and export a scored table.",
+  "limits": "On 154 held-out source rows, mean absolute error was 1.145 versus 9.31 for the training median. The first 80% of usable records supplied training candidates. Exact feature vectors present in the last 20% were excluded from training. This single-dataset measurement does not establish performance at a new site.",
+  "contract": {
+    "features": [
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X6",
+      "X7",
+      "X8"
+    ],
+    "ranges": [
+      [
+        0.62,
+        0.98
+      ],
+      [
+        514.5,
+        808.5
+      ],
+      [
+        245.0,
+        416.5
+      ],
+      [
+        110.25,
+        220.5
+      ],
+      [
+        3.5,
+        7.0
+      ],
+      [
+        2.0,
+        5.0
+      ],
+      [
+        0.0,
+        0.4
+      ],
+      [
+        0.0,
+        5.0
+      ]
+    ],
+    "tree": [
+      1,
+      661.5,
+      [
+        6,
+        0.1,
+        [
+          0,
+          0.79,
+          [
+            6,
+            0.0,
+            26.775,
+            [
+              0,
+              0.76,
+              32.74,
+              36.3825
+            ]
+          ],
+          [
+            6,
+            0.0,
+            [
+              2,
+              294.0,
+              17.4125,
+              18.76
+            ],
+            [
+              0,
+              0.82,
+              23.6185,
+              26.51816667
+            ]
+          ]
+        ],
+        [
+          1,
+          588.0,
+          [
+            2,
+            294.0,
+            [
+              6,
+              0.25,
+              28.839,
+              32.2925
+            ],
+            [
+              6,
+              0.25,
+              32.443,
+              36.31125
+            ]
+          ],
+          [
+            1,
+            612.5,
+            [
+              6,
+              0.25,
+              25.652,
+              29.05
+            ],
+            [
+              6,
+              0.25,
+              37.907,
+              41.3375
+            ]
+          ]
+        ]
+      ],
+      [
+        6,
+        0.0,
+        [
+          1,
+          759.5,
+          [
+            0,
+            0.69,
+            6.9625,
+            6.21375
+          ],
+          9.595
+        ],
+        [
+          1,
+          759.5,
+          [
+            7,
+            3.0,
+            [
+              6,
+              0.25,
+              11.76708333,
+              14.684
+            ],
+            [
+              6,
+              0.1,
+              10.9571875,
+              12.4646875
+            ]
+          ],
+          [
+            0,
+            0.62,
+            [
+              6,
+              0.1,
+              12.858,
+              14.80291667
+            ],
+            [
+              6,
+              0.1,
+              15.272,
+              17.37666667
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "benchmark": {
+    "source_rows": 768,
+    "train_rows": 614,
+    "test_rows": 154,
+    "baseline_mae": 9.31038961038961,
+    "model_mae": 1.144768938701299,
+    "csv_sha256": "db44dbe453acd464b5cf65be2fb01a28aa9c5b2630300e65fbe28cde35f5d96f",
+    "target": "Y1"
+  },
+  "attribution": "Athanasios Tsanas, Angeliki Xifara",
+  "data_url": "https://archive.ics.uci.edu/static/public/242/data.csv",
+  "fields": [
+    [
+      "X1",
+      "Relative Compactness",
+      ""
+    ],
+    [
+      "X2",
+      "Surface Area",
+      ""
+    ],
+    [
+      "X3",
+      "Wall Area",
+      ""
+    ],
+    [
+      "X4",
+      "Roof Area",
+      ""
+    ],
+    [
+      "X5",
+      "Overall Height",
+      ""
+    ],
+    [
+      "X6",
+      "Orientation",
+      ""
+    ],
+    [
+      "X7",
+      "Glazing Area",
+      ""
+    ],
+    [
+      "X8",
+      "Glazing Area Distribution",
+      ""
+    ]
+  ],
+  "usage": "Supply one row per observation using the source columns below. The output keeps the input columns, adds prediction and lists features outside the training range. Predictions use the target's original unit."
+}
