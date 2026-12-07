@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "input": {
+        "rows": [
+          {
+            "Company": "group-1-1",
+            "Region": "group-1-2",
+            "Count": 3,
+            "Amount": 6
+          },
+          {
+            "Company": "group-1-1",
+            "Region": "group-1-2",
+            "Count": 6,
+            "Amount": 9
+          },
+          {
+            "Company": "group-2-1",
+            "Region": "group-2-2",
+            "Count": 9,
+            "Amount": 12
+          },
+          {
+            "Company": "group-2-1",
+            "Region": "group-2-2",
+            "Count": 12,
+            "Amount": 15
+          }
+        ]
+      },
+      "output": [
+        {
+          "Company": "group-1-1",
+          "Region": "group-1-2",
+          "Count": 4.5,
+          "Amount": 15.0
+        },
+        {
+          "Company": "group-2-1",
+          "Region": "group-2-2",
+          "Count": 10.5,
+          "Amount": 27.0
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": [
+          {
+            "Company": "group-2-1",
+            "Region": "group-2-2",
+            "Count": 12,
+            "Amount": 15
+          },
+          {
+            "Company": "group-2-1",
+            "Region": "group-2-2",
+            "Count": 9,
+            "Amount": 12
+          },
+          {
+            "Company": "group-1-1",
+            "Region": "group-1-2",
+            "Count": 6,
+            "Amount": 9
+          },
+          {
+            "Company": "group-1-1",
+            "Region": "group-1-2",
+            "Count": 3,
+            "Amount": 6
+          }
+        ]
+      },
+      "output": [
+        {
+          "Company": "group-1-1",
+          "Region": "group-1-2",
+          "Count": 4.5,
+          "Amount": 15.0
+        },
+        {
+          "Company": "group-2-1",
+          "Region": "group-2-2",
+          "Count": 10.5,
+          "Amount": 27.0
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": [
+          {
+            "Company": "group-1-1",
+            "Region": "group-1-2",
+            "Count": 3,
+            "Amount": 6
+          }
+        ]
+      },
+      "output": [
+        {
+          "Company": "group-1-1",
+          "Region": "group-1-2",
+          "Count": 3.0,
+          "Amount": 6.0
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": []
+      },
+      "output": []
+    }
+  ],
+  "invalid": [
+    {
+      "rows": [
+        {}
+      ]
+    },
+    {
+      "rows": [
+        {
+          "Company": "group-1-1",
+          "Region": "group-1-2",
+          "Count": "bad",
+          "Amount": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "group-report-2-mean-sum-builder",
+  "fingerprint": "group-report-2-mean-sum",
+  "family": "community",
+  "kind": "client",
+  "method": "cohort_report",
+  "title": "Grouped Mean and Sum Report",
+  "source": "https://stackoverflow.com/q/50569899",
+  "contract": {
+    "groups": [
+      "Company",
+      "Region"
+    ],
+    "measures": [
+      {
+        "field": "Count",
+        "op": "mean",
+        "out": "Count"
+      },
+      {
+        "field": "Amount",
+        "op": "sum",
+        "out": "Amount"
+      }
+    ]
+  },
+  "purpose": "Turn observation rows into a report grouped by Company, Region. Compute mean(Count), sum(Amount) in one pass over the groups.",
+  "usage": "Supply the grouping and measure columns shown above. An optional columns mapping in the settings file maps the published column names to your own input headings.",
+  "limits": "The inferred plan matched all 2 expected groups in the source's 6-row example. Values must be finite numbers and group identifiers must be text. The bundled example uses synthetic records.",
+  "credit": "alwaysaskingquestions",
+  "source_license": "CC BY-SA 4.0"
+}
