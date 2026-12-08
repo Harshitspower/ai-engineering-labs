@@ -1,0 +1,16 @@
+{
+  "slug": "evaluation-dataset-exporter",
+  "family": "export",
+  "kind": "client",
+  "method": "dataset_export",
+  "title": "Evaluation Dataset Exporter",
+  "purpose": "Convert evaluation dataset records into portable CSV, JSONL or JSON files while retaining nested examples and Unicode.",
+  "usage": "Read a JSON array, an exported API page with a data array, CSV, or JSONL. Use a JSON options file with a columns list to select fields. JSONL preserves nested objects, nulls and lists. CSV represents nested values as JSON text.",
+  "limits": "Supply the downloaded records or each exported page. The tool works offline and reads only the file you select.",
+  "source": "https://github.com/langfuse/langfuse/issues/6090",
+  "evidence": [
+    "https://github.com/langfuse/langfuse/issues/6090"
+  ],
+  "fingerprint": "workflow-dataset_export",
+  "contract": {}
+}

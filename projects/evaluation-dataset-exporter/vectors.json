@@ -1,0 +1,150 @@
+{
+  "cases": [
+    {
+      "input": {
+        "rows": [
+          {
+            "id": "007",
+            "input": {
+              "question": "कब?"
+            },
+            "expectedOutput": "आज",
+            "literal": "=1+2"
+          },
+          {
+            "id": "008",
+            "input": [
+              "one",
+              "two"
+            ],
+            "metadata": {
+              "version": 2
+            }
+          }
+        ]
+      },
+      "output": [
+        {
+          "id": "007",
+          "input": {
+            "question": "कब?"
+          },
+          "expectedOutput": "आज",
+          "literal": "=1+2"
+        },
+        {
+          "id": "008",
+          "input": [
+            "one",
+            "two"
+          ],
+          "metadata": {
+            "version": 2
+          }
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": [
+          {
+            "id": "007",
+            "input": {
+              "question": "कब?"
+            },
+            "expectedOutput": "आज",
+            "literal": "=1+2"
+          },
+          {
+            "id": "008",
+            "input": [
+              "one",
+              "two"
+            ],
+            "metadata": {
+              "version": 2
+            }
+          }
+        ],
+        "columns": [
+          "id",
+          "expectedOutput"
+        ]
+      },
+      "output": [
+        {
+          "id": "007",
+          "expectedOutput": "आज"
+        },
+        {
+          "id": "008",
+          "expectedOutput": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": []
+      },
+      "output": []
+    }
+  ],
+  "invalid": [
+    {
+      "rows": [
+        "not a record"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "id": "007",
+          "input": {
+            "question": "कब?"
+          },
+          "expectedOutput": "आज",
+          "literal": "=1+2"
+        },
+        {
+          "id": "008",
+          "input": [
+            "one",
+            "two"
+          ],
+          "metadata": {
+            "version": 2
+          }
+        }
+      ],
+      "columns": [
+        "absent"
+      ]
+    },
+    {
+      "rows": [
+        {
+          "id": "007",
+          "input": {
+            "question": "कब?"
+          },
+          "expectedOutput": "आज",
+          "literal": "=1+2"
+        },
+        {
+          "id": "008",
+          "input": [
+            "one",
+            "two"
+          ],
+          "metadata": {
+            "version": 2
+          }
+        }
+      ],
+      "columns": [
+        "id",
+        "id"
+      ]
+    }
+  ]
+}
