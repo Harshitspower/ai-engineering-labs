@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "input": {
+        "rows": [
+          {
+            "id": "a",
+            "label": "yes"
+          },
+          {
+            "id": "b",
+            "label": "yes"
+          },
+          {
+            "id": "c",
+            "label": "rare"
+          },
+          {
+            "id": "a",
+            "label": "yes",
+            "page": 2
+          }
+        ]
+      },
+      "output": [
+        {
+          "id": "a",
+          "label": "yes",
+          "split": "test"
+        },
+        {
+          "id": "b",
+          "label": "yes",
+          "split": "train"
+        },
+        {
+          "id": "c",
+          "label": "rare",
+          "split": "train"
+        },
+        {
+          "id": "a",
+          "label": "yes",
+          "page": 2,
+          "split": "test"
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": [
+          {
+            "id": "c",
+            "label": "rare"
+          }
+        ]
+      },
+      "output": [
+        {
+          "id": "c",
+          "label": "rare",
+          "split": "train"
+        }
+      ]
+    },
+    {
+      "input": {
+        "rows": []
+      },
+      "output": []
+    }
+  ],
+  "invalid": [
+    {
+      "rows": [
+        {
+          "id": "a",
+          "label": "yes"
+        },
+        {
+          "id": "a",
+          "label": "no"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "id": "a",
+          "label": "yes",
+          "split": "old"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "id": "a",
+          "label": "yes"
+        }
+      ],
+      "test_fraction": 1
+    }
+  ]
+}

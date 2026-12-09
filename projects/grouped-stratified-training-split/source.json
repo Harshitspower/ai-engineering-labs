@@ -1,0 +1,17 @@
+{
+  "slug": "grouped-stratified-training-split",
+  "family": "training",
+  "kind": "client",
+  "method": "training_split",
+  "title": "Grouped Stratified Training Split",
+  "purpose": "Build a labeled train/test manifest while keeping repeated records from the same group together.",
+  "usage": "Provide id and label columns. To keep all pages of a document together, set group_column to the document ID field. Options include label_column, group_column, seed and test_fraction. Filter the resulting split column to obtain each partition.",
+  "limits": "Allocations use group counts within each label. Single-group labels stay in training. A group with conflicting labels requires correction.",
+  "source": "https://github.com/argilla-io/argilla/issues/3116",
+  "evidence": [
+    "https://github.com/argilla-io/argilla/issues/3116",
+    "https://github.com/argilla-io/argilla/issues/3102"
+  ],
+  "fingerprint": "workflow-training_split",
+  "contract": {}
+}

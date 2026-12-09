@@ -1,0 +1,21 @@
+{
+  "rows": [
+    {
+      "id": "a",
+      "label": "yes"
+    },
+    {
+      "id": "b",
+      "label": "yes"
+    },
+    {
+      "id": "c",
+      "label": "rare"
+    },
+    {
+      "id": "a",
+      "label": "yes",
+      "page": 2
+    }
+  ]
+}
