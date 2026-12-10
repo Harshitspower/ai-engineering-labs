@@ -1,0 +1,228 @@
+{
+  "slug": "combined-cycle-power-plant-estimator",
+  "method": "batch_predict",
+  "kind": "client",
+  "family": "prediction",
+  "title": "Combined Cycle Power Plant Batch Estimator",
+  "source_id": "uci-294",
+  "source": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
+  "fingerprint": "uci-294-regression",
+  "purpose": "Estimate 420.26-495.76 MW for a batch of observations and export a scored table.",
+  "limits": "On 1914 held-out source rows, mean absolute error was 3.551 versus 14.61 for the training median. The first 80% of usable records supplied training candidates. Exact feature vectors present in the last 20% were excluded from training. This single-dataset measurement does not establish performance at a new site.",
+  "contract": {
+    "features": [
+      "AT",
+      "V",
+      "AP",
+      "RH"
+    ],
+    "ranges": [
+      [
+        1.81,
+        37.11
+      ],
+      [
+        25.36,
+        81.56
+      ],
+      [
+        993.31,
+        1033.3
+      ],
+      [
+        25.89,
+        100.16
+      ]
+    ],
+    "tree": [
+      0,
+      19.15,
+      [
+        0,
+        12.63,
+        [
+          0,
+          9.8,
+          [
+            0,
+            7.2,
+            [
+              0,
+              4.83,
+              488.65160714,
+              485.07741259
+            ],
+            [
+              0,
+              8.89,
+              481.05714734,
+              477.99802691
+            ]
+          ],
+          [
+            0,
+            11.77,
+            [
+              3,
+              92.11,
+              475.96685315,
+              471.69965217
+            ],
+            [
+              1,
+              41.39,
+              472.7933871,
+              468.86442308
+            ]
+          ]
+        ],
+        [
+          0,
+          15.79,
+          [
+            0,
+            14.29,
+            [
+              1,
+              45.51,
+              468.58090909,
+              464.5692
+            ],
+            [
+              1,
+              46.63,
+              465.00470284,
+              460.19305556
+            ]
+          ],
+          [
+            1,
+            46.18,
+            [
+              0,
+              17.67,
+              462.54746429,
+              460.12986207
+            ],
+            [
+              1,
+              58.41,
+              456.14866667,
+              451.80039735
+            ]
+          ]
+        ]
+      ],
+      [
+        0,
+        24.59,
+        [
+          0,
+          21.64,
+          [
+            3,
+            70.55,
+            [
+              1,
+              56.65,
+              457.14185897,
+              450.82707317
+            ],
+            [
+              1,
+              67.25,
+              450.01654589,
+              443.65647059
+            ]
+          ],
+          [
+            1,
+            66.44,
+            [
+              3,
+              75.45,
+              447.78599138,
+              443.77237805
+            ],
+            [
+              3,
+              64.78,
+              444.30833333,
+              439.01887273
+            ]
+          ]
+        ],
+        [
+          1,
+          66.86,
+          [
+            1,
+            66.17,
+            [
+              2,
+              1007.37,
+              437.87465278,
+              442.45512232
+            ],
+            [
+              2,
+              1006.07,
+              431.817,
+              435.66142857
+            ]
+          ],
+          [
+            0,
+            26.26,
+            [
+              3,
+              70.16,
+              440.11906667,
+              435.45258065
+            ],
+            [
+              2,
+              1009.39,
+              432.64267857,
+              434.50615542
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "benchmark": {
+    "source_rows": 9568,
+    "train_rows": 7638,
+    "test_rows": 1914,
+    "baseline_mae": 14.60850052246604,
+    "model_mae": 3.5512430471577843,
+    "csv_sha256": "3c1fc11025f8424f8d95802d8b7086dffd3f73a552c6dcab3d973620986194b2",
+    "target": "PE"
+  },
+  "attribution": "Pnar Tfekci, Heysem Kaya",
+  "data_url": "https://archive.ics.uci.edu/static/public/294/data.csv",
+  "fields": [
+    [
+      "AT",
+      "in the range 1.81°C and 37.11°C",
+      "C"
+    ],
+    [
+      "V",
+      "in teh range 25.36-81.56 cm Hg",
+      "cm Hg"
+    ],
+    [
+      "AP",
+      "in the range 992.89-1033.30 milibar",
+      "milibar"
+    ],
+    [
+      "RH",
+      "in the range 25.56% to 100.16%",
+      "%"
+    ]
+  ],
+  "usage": "Supply one row per observation using the source columns below. The output keeps the input columns, adds prediction and lists features outside the training range. Predictions use the target's original unit."
+}
